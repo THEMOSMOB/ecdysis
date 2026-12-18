@@ -1,0 +1,3 @@
+const URL_BASE='https://bxnrxfgzickueqwrwwho.supabase.co'.replace(' ','');
+const PUBLIC_KEY='sb_publishable_hmV9MTX7GuPQhBlloI3l6Q_GlsYUNpA';
+async function api(path,{method='GET',body,token,prefer}={}){const headers={apikey:PUBLIC_KEY,'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;if(prefer)headers.Prefer=prefer;const r=await fetch(URL_BASE+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});const t=await r.text();let data;try{data=JSON.parse(t)}catch{data=t}if(!r.ok)throw Error(data?.message||data?.msg||'HTTP '+r.status);return data;}
